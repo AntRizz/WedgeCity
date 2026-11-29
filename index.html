@@ -228,32 +228,41 @@ button.rm{background:none;border:1px solid var(--line);color:var(--teal);font:60
 <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js"></script>
 <script>
 {
-const TABS=[['oggi','Oggi'],['mappa','Mappa'],['spesa','Spesa Lidl'],['menu','Menù'],['prep','Meal prep'],['routine','Routine'],['casa','Casa'],['hobby','Hobby'],['lavoro','Lavoro'],['premi','Premi'],['peso','Peso']];
+const TABS=[['oggi','Oggi'],['mappa','Mappa'],['spesa','Spesa'],['menu','Menù'],['prep','Meal prep'],['routine','Routine'],['casa','Casa'],['hobby','Hobby'],['lavoro','Lavoro'],['premi','Premi'],['peso','Peso']];
 const GROUPS=[['oggi','Oggi',['oggi'],'<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="4" fill="currentColor"/>'],['mappa','Mappa',['mappa'],'<path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.6" fill="currentColor"/>'],['missioni','Missioni',['casa','hobby','lavoro'],'<path d="M5 21V4M5 4h11l-2 4 2 4H5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>'],['cibo','Cibo',['spesa','menu','prep'],'<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 21V3c-2.5 1.5-3.5 4-3.5 8H16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'],['tu','Tu',['peso','routine','premi'],'<circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>']];
 const lastIn={};
-const SRC={off:['Offerta 26/11–2/12','t-off'],ril:['Prezzo Lidl rilevato','t-ril'],sti:['Stima','t-sti']};
+const SRC={scn:['Scontrino','t-ril'],off:['Offerta 26/11–2/12','t-off'],ril:['Prezzo Lidl rilevato','t-ril'],sti:['Stima','t-sti']};
 const SHOP=[
-{id:'pasta',n:'Pasta Combino (semola)',q:'2 × 500 g',e:1.28,s:'ril',t:1},
-{id:'pastai',n:'Pasta integrale Combino',q:'2 × 500 g',e:1.70,s:'ril',t:1},
-{id:'riso',n:'Riso',q:'1 kg',e:1.59,s:'sti',t:1},
-{id:'avena',n:'Fiocchi d’avena Crownfield',q:'2 × 500 g',e:1.80,s:'sti',t:1},
-{id:'lent',n:'Lenticchie secche',q:'2 × 500 g',e:2.28,s:'ril',t:1},
-{id:'ceci',n:'Ceci secchi',q:'500 g',e:1.20,s:'sti',t:1},
-{id:'uova',n:'Uova',q:'20 (2 conf. da 10)',e:5.00,s:'sti',t:1},
-{id:'pollo',n:'Fusi di pollo',q:'2 vaschette, ~2 kg (12 fusi)',e:9.00,s:'sti',t:1,x:'Se superano 5,50 €/kg prendi le sovracosce se sono in offerta'},
-{id:'sgombro',n:'Sgombro in scatola',q:'5 scatolette',e:5.50,s:'sti',t:1},
-{id:'latte',n:'Latte UHT Milbona',q:'6 L',e:3.89,s:'off',t:1},
-{id:'patate',n:'Patate',q:'3 kg',e:2.50,s:'sti',t:1},
-{id:'passata',n:'Passata di pomodoro',q:'3 bottiglie',e:1.95,s:'sti',t:1},
-{id:'spinaci',n:'Spinaci XXL',q:'1 busta da 650 g',e:1.99,s:'off',t:1},
-{id:'cavolo',n:'Cavolo cappuccio',q:'1',e:0.98,s:'off',t:1},
-{id:'carote',n:'Carote',q:'2 kg',e:1.60,s:'sti',t:1},
-{id:'cipolle',n:'Cipolle',q:'1 kg',e:1.10,s:'sti',t:1},
-{id:'verza',n:'Verza',q:'1',e:1.50,s:'sti',t:1},
-{id:'arance',n:'Arance XXL',q:'rete da 2,5 kg',e:2.99,s:'off',t:1},
-{id:'mele',n:'Mele Golden IGP (Lidl Plus)',q:'2 kg',e:2.29,s:'off',t:1},
-{id:'banane',n:'Banane',q:'1 kg',e:1.49,s:'sti',t:1},
-{id:'pane1',n:'Pane',q:'~600 g (metà in freezer a fette)',e:1.50,s:'sti',t:1},
+{id:'patate',n:'Patate Pizzoli',q:'1 confezione',e:2.99,s:'scn',t:1},
+{id:'scal',n:'Natura Chiama · “ch. scal.”',q:'1',e:1.29,s:'scn',t:1},
+{id:'arance',n:'Arance Natura Chiama',q:'1 confezione',e:1.99,s:'scn',t:1},
+{id:'lattuga',n:'Lattuga iceberg',q:'1',e:1.59,s:'scn',t:1},
+{id:'rucola',n:'Rucola Natura Chiama',q:'2 × 1,49',e:2.98,s:'scn',t:1},
+{id:'spinaci',n:'Spinaci Natura Chiama',q:'1',e:1.49,s:'scn',t:1},
+{id:'bietole',n:'Bietole Natura Chiama',q:'1',e:2.29,s:'scn',t:1},
+{id:'mele',n:'Mele Cosmic Crisp',q:'1',e:2.38,s:'scn',t:1},
+{id:'pane1',n:'Pane all’acqua',q:'1',e:2.15,s:'scn',t:1},
+{id:'piadine',n:'Piadine integrali Selex',q:'3 × 1,14',e:3.42,s:'scn',t:1},
+{id:'uova',n:'Uova Selex',q:'1 confezione',e:1.99,s:'scn',t:1},
+{id:'petto',n:'Petto di pollo',q:'1 vaschetta',e:14.46,s:'scn',t:1},
+{id:'hamb',n:'Hamburger bovino adulto piemontese',q:'1 confezione',e:8.31,s:'scn',t:1},
+{id:'pollo',n:'Pollo Natura Chiama (“pollo F”)',q:'1 vaschetta',e:4.43,s:'scn',t:1},
+{id:'fondini',n:'Fondini di prosciutto (scontati)',q:'2 confezioni',e:6.71,s:'scn',t:1},
+{id:'prosc',n:'Prosciutto cotto Selex',q:'2 × 1,99',e:3.98,s:'scn',t:1},
+{id:'mozz',n:'Galbani Santa Lucia',q:'6 × 1,65, con sconto fedeltà',e:7.74,s:'scn',t:1},
+{id:'sgombro',n:'Filetti di sgombro Angelo Parodi',q:'2 × 3,99',e:7.98,s:'scn',t:1},
+{id:'fagioli',n:'Fagioli Selex',q:'1',e:1.99,s:'scn',t:1},
+{id:'ceci',n:'Ceci Selex',q:'1',e:1.99,s:'scn',t:1},
+{id:'piselli',n:'Piselli Selex',q:'1',e:1.09,s:'scn',t:1},
+{id:'cuori',n:'Cuori di filetto Selex',q:'1',e:4.54,s:'scn',t:1},
+{id:'ventura',n:'Ventura mix croccante',q:'1',e:7.42,s:'scn',t:1},
+{id:'fajitas',n:'Fajitas Old El Paso',q:'1 kit',e:5.12,s:'scn',t:1},
+{id:'salsa',n:'Salsa Selex (“salsa BA”)',q:'1',e:1.49,s:'scn',t:1},
+{id:'birra',n:'Birra Mastri Birrai (scontata)',q:'1',e:3.98,s:'scn',t:1},
+{id:'frollini',n:'Frollini Galbusera',q:'1',e:3.39,s:'scn',t:1},
+{id:'mulino',n:'Mulino Bianco',q:'1',e:1.99,s:'scn',t:1},
+{id:'milka',n:'Milka tavoletta',q:'1',e:2.29,s:'scn',t:1},
+{id:'ferrero',n:'Ferrero Rocher',q:'1',e:6.99,s:'scn',t:1},
 {id:'pane2',n:'Pane',q:'~600 g',e:1.50,s:'sti',t:2},
 {id:'frutta2',n:'Frutta di stagione',q:'~3 kg (arance, mele, clementine)',e:4.00,s:'sti',t:2},
 {id:'verd2',n:'Verdura fresca',q:'spinaci o broccoli + 1 cavolo',e:2.50,s:'sti',t:2}];
@@ -362,8 +371,8 @@ const PREPS=[
 ['mp5','Lunedì 7 e martedì 8 · Ceci',[
 'Lunedì sera ammollo, martedì sera cottura, come la prima volta.']]];
 
-const REP={arance:'Ortofrutta',mele:'Ortofrutta',banane:'Ortofrutta',spinaci:'Ortofrutta',cavolo:'Ortofrutta',verza:'Ortofrutta',carote:'Ortofrutta',cipolle:'Ortofrutta',patate:'Ortofrutta',frutta2:'Ortofrutta',verd2:'Ortofrutta',pane1:'Pane',pane2:'Pane',pasta:'Pasta, riso e legumi',pastai:'Pasta, riso e legumi',riso:'Pasta, riso e legumi',lent:'Pasta, riso e legumi',ceci:'Pasta, riso e legumi',avena:'Colazione',latte:'Colazione',passata:'Scatolame',sgombro:'Scatolame',uova:'Uova',pollo:'Carne'};
-const ORD=['Ortofrutta','Pane','Pasta, riso e legumi','Colazione','Scatolame','Uova','Carne'];
+const REP={patate:'Ortofrutta',scal:'Ortofrutta',arance:'Ortofrutta',lattuga:'Ortofrutta',rucola:'Ortofrutta',spinaci:'Ortofrutta',bietole:'Ortofrutta',mele:'Ortofrutta',frutta2:'Ortofrutta',verd2:'Ortofrutta',pane1:'Pane',pane2:'Pane',piadine:'Pane',uova:'Uova e latticini',mozz:'Uova e latticini',petto:'Carne e pesce',hamb:'Carne e pesce',pollo:'Carne e pesce',cuori:'Carne e pesce',fondini:'Salumi',prosc:'Salumi',sgombro:'Scatolame',fagioli:'Scatolame',ceci:'Scatolame',piselli:'Scatolame',salsa:'Scatolame',ventura:'Dispensa',fajitas:'Dispensa',birra:'Sfizi',frollini:'Sfizi',mulino:'Sfizi',milka:'Sfizi',ferrero:'Sfizi'};
+const ORD=['Ortofrutta','Pane','Uova e latticini','Carne e pesce','Salumi','Scatolame','Dispensa','Sfizi'];
 const RANKS=['Pivello','Galoppino','Uomo di fiducia','Luogotenente','Boss del quartiere','Leggenda di Cuneo'];
 const PREMI=[
 {id:'p1',n:'Una serata di serie o film senza sensi di colpa',c:30},
@@ -591,10 +600,10 @@ function totHTML(){
 function rSpesa(){
   const blk=tr=>ORD.map(r=>{const its=SHOP.filter(i=>i.t===tr&&REP[i.id]===r);if(!its.length)return'';return `<div class="rep">${r}</div>`+its.map(i=>{const v=S.real[i.id]??'',got=S.checks['sh:'+i.id],hm=S.home[i.id];return `<div class="it${got?' got':''}${hm?' home':''}"><input type="checkbox" data-k="sh:${i.id}" ${got?'checked':''} aria-label="Nel carrello: ${esc(i.n)}"><div class="nm"><b>${esc(i.n)}</b><small>${esc(i.q)}<span class="estm"> · stima ${eur(i.e)}</span> · <span class="tag ${SRC[i.s][1]}">${SRC[i.s][0]}</span>${i.x?' · '+esc(i.x):''}</small><button class="home-b" data-home="${i.id}">${hm?'Lo devo comprare':'Ce l’ho già in casa'}</button></div><div class="est">${eur(i.e)}</div><input type="number" inputmode="decimal" step="0.01" min="0" data-r="${i.id}" value="${esc(v)}" placeholder="reale" aria-label="Costo reale ${esc(i.n)}" ${hm?'disabled':''}></div>`}).join('')}).join('');
   const e1=SHOP.filter(i=>i.t===1&&!S.home[i.id]).reduce((a,i)=>a+i.e,0),e2=SHOP.filter(i=>i.t===2&&!S.home[i.id]).reduce((a,i)=>a+i.e,0);
-  $('s-spesa').innerHTML=`<h2>Spesa Lidl</h2><p class="lead">In ordine di reparto, come giri nel negozio. Spunta quando metti nel carrello e scrivi il prezzo reale: i totali si aggiornano. Se hai già qualcosa in casa, toglilo dal conto. Scarica Lidl Plus: diverse offerte valgono solo con l’app.</p>
+  $('s-spesa').innerHTML=`<h2>Spesa</h2><p class="lead">La spesa 1 è quella vera, dallo scontrino del Mercatò: 120,45 € in tutto, di cui 64 € pagati con i buoni pasto e 18,64 € di sfizi. La spesa 2 è ancora una lista prevista: spunta quello che metti nel carrello e scrivi il prezzo reale.</p>
 <div class="tot" id="tots">${totHTML()}</div>
 <div class="row" style="margin-bottom:14px"><label class="note" for="budget">Budget fino al 15/12 (€)</label><input type="number" id="budget" step="1" min="0" value="${esc(S.budget)}" style="max-width:120px"></div>
-<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr))"><div class="card"><h3>Spesa 1 · venerdì 27 novembre · ${eur(e1)}</h3>${blk(1)}</div><div class="card"><h3>Spesa 2 · sabato 6 dicembre · ${eur(e2)}</h3>${blk(2)}<p class="note" style="margin-top:14px">Da avere in casa: olio extravergine (se manca, ~7 €), sale, alloro, rosmarino, aglio. “Prezzo Lidl rilevato” = prezzo a scaffale trovato online; “Stima” = prezzo tipico da discount, da verificare.</p></div></div>`;
+<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr))"><div class="card"><h3>Spesa 1 · Mercatò Madonna dell’Olmo · domenica 29 novembre · ${eur(e1)}</h3>${blk(1)}</div><div class="card"><h3>Spesa 2 · sabato 6 dicembre (prevista) · ${eur(e2)}</h3>${blk(2)}<p class="note" style="margin-top:14px">Da avere in casa: olio extravergine (se manca, ~7 €), sale, alloro, rosmarino, aglio. “Prezzo Lidl rilevato” = prezzo a scaffale trovato online; “Stima” = prezzo tipico da discount, da verificare.</p></div></div>`;
 }
 function rMenu(){
   $('s-menu').innerHTML=`<h2>Menù fino al 15 dicembre</h2><p class="lead">Colazione ogni giorno: 50 g di avena, 300 ml di latte, 1 frutto. Spuntino: 1 frutto. A pranzo 100 g di pasta o riso e 80 g di legumi da crudi. Olio: un cucchiaio a pasto. Se hai fame aumenta pasta e legumi, non saltare i pasti.</p><div class="card">${DAYS.map(d=>`<div class="day${d.k===today?' today':''}"><div class="dt">${d.g} ${MESI[d.m]}<small>${DN[d.w]}${d.k===today?' · oggi':''}</small></div><div><p class="meal"><span>Pranzo</span>${esc(PRANZO[d.k])}</p><p class="meal"><span>Cena</span>${esc(C[d.k])}</p>${P[d.k]?`<span class="prep">${esc(P[d.k])}</span>`:''}</div></div>`).join('')}</div>`;

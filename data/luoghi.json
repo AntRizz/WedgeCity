@@ -17,6 +17,15 @@
     "missione": "spesa"
   },
   {
+    "id": "mercato",
+    "nome": "Mercatò",
+    "categoria": "spesa",
+    "lat": null,
+    "lon": null,
+    "note": "Via G. Martino 8, Madonna dell'Olmo (Cuneo). Spesa del 29 novembre.",
+    "missione": "spesa"
+  },
+  {
     "id": "abiti",
     "nome": "Cassonetto abiti usati",
     "categoria": "servizi",
