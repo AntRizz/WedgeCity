@@ -1,6 +1,10 @@
 # Wedge City — specifiche
 
 La vita di Antonio a Cuneo come un open world: missioni, mappa, spesa, routine.
+
+**Stile (dal 29/11):** palette calda in stile Anthropic — fondo crema #F4F3EE, inchiostro #141413, accento argilla #D97757,
+con kraft #D4A27F, oliva #788C5D, blu #6A9BCC; titoli serif (Source Serif 4), testo Inter; niente gradienti né neon.
+Mappa OpenFreeMap positron (tema chiaro) o dark (tema scuro).
 "Wedge City" = Cuneo in inglese, con il ritmo di "Vice City". Stile ispirato ai giochi
 a mondo aperto, ma grafica originale: niente loghi, font, immagini o nomi di Rockstar.
 
