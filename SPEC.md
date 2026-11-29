@@ -22,6 +22,10 @@ a mondo aperto, ma grafica originale: niente loghi, font, immagini o nomi di Roc
 - Struttura: `checks`, `real`, `home`, `spent`, `weights`, `budget`, `custom`, `luoghi`, `coord`. Luoghi fissi in `data/luoghi.json`.
 - Nessun dato personale nel repository (il repository è pubblico).
 
+## Budget
+- Budget fino al 15/12 **esclusi i buoni pasto**: l'app sottrae al budget solo la spesa pagata di tasca
+  (spesa totale − buoni pasto, campo modificabile; 64 € sulla spesa del 29/11).
+
 ## Navigazione
 Barra in basso con 5 sezioni, sotto-schede in alto quando servono:
 - **Oggi**: mappa dei 19 giorni (27/11 → 15/12), missioni del giorno divise in mattina, giornata, sera, più le missioni tue.

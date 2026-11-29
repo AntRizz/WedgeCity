@@ -384,7 +384,7 @@ const PREMI=[
 const K=()=>{const n=new Date();return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0')};
 let today=K();const realToday=today;if(today<DAYS[0].k)today=DAYS[0].k;if(today>DAYS[DAYS.length-1].k)today=DAYS[DAYS.length-1].k;
 let view=today;
-let S={checks:{},real:{},home:{},spent:{},weights:[],budget:100,custom:[],luoghi:[],coord:{},moved:{}};
+let S={checks:{},real:{},home:{},spent:{},weights:[],budget:100,custom:[],luoghi:[],coord:{},moved:{},buoni:64};
 let ref=null,saving=false,pending=false;
 const eur=v=>'€ '+v.toFixed(2).replace('.',',');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -593,16 +593,16 @@ function openBig(){
   return out.slice(0,7).map(x=>chk(x[0],x[1],x[2],'')).join('')||'<p>Tutte completate. Leggenda.</p>';
 }
 function totHTML(){
-  const t=spesaTot(),left=(+S.budget||0)-t.mix;let dd=0,n=0;
+  const t=spesaTot(),cash=Math.max(0,t.mix-(+S.buoni||0)),left=(+S.budget||0)-cash;let dd=0,n=0;
   for(const i of SHOP){if(S.home[i.id])continue;const r=S.real[i.id];if(r!==undefined&&r!==''&&!isNaN(+r)){dd+=(+r)-i.e;n++}}
-  return `<div class="card"><div class="note">Stimato</div><div class="big">${eur(t.est)}</div></div><div class="card"><div class="note">Reale finora</div><div class="big">${eur(t.real)}</div></div><div class="card"><div class="note">Reale − stima</div><div class="big ${n?(dd<=0?'pos':'neg'):''}">${n?(dd>0?'+':'')+eur(dd):'—'}</div></div><div class="card"><div class="note">Ti restano dal budget</div><div class="big ${left>=0?'pos':'neg'}">${eur(left)}</div></div>`;
+  return `<div class="card"><div class="note">Stimato</div><div class="big">${eur(t.est)}</div></div><div class="card"><div class="note">Reale finora</div><div class="big">${eur(t.real)}</div></div><div class="card"><div class="note">Reale − stima</div><div class="big ${n?(dd<=0?'pos':'neg'):''}">${n?(dd>0?'+':'')+eur(dd):'—'}</div></div><div class="card"><div class="note">Pagato di tasca (senza buoni pasto)</div><div class="big">${eur(cash)}</div></div><div class="card"><div class="note">Ti restano dal budget</div><div class="big ${left>=0?'pos':'neg'}">${eur(left)}</div></div>`;
 }
 function rSpesa(){
   const blk=tr=>ORD.map(r=>{const its=SHOP.filter(i=>i.t===tr&&REP[i.id]===r);if(!its.length)return'';return `<div class="rep">${r}</div>`+its.map(i=>{const v=S.real[i.id]??'',got=S.checks['sh:'+i.id],hm=S.home[i.id];return `<div class="it${got?' got':''}${hm?' home':''}"><input type="checkbox" data-k="sh:${i.id}" ${got?'checked':''} aria-label="Nel carrello: ${esc(i.n)}"><div class="nm"><b>${esc(i.n)}</b><small>${esc(i.q)}<span class="estm"> · stima ${eur(i.e)}</span> · <span class="tag ${SRC[i.s][1]}">${SRC[i.s][0]}</span>${i.x?' · '+esc(i.x):''}</small><button class="home-b" data-home="${i.id}">${hm?'Lo devo comprare':'Ce l’ho già in casa'}</button></div><div class="est">${eur(i.e)}</div><input type="number" inputmode="decimal" step="0.01" min="0" data-r="${i.id}" value="${esc(v)}" placeholder="reale" aria-label="Costo reale ${esc(i.n)}" ${hm?'disabled':''}></div>`}).join('')}).join('');
   const e1=SHOP.filter(i=>i.t===1&&!S.home[i.id]).reduce((a,i)=>a+i.e,0),e2=SHOP.filter(i=>i.t===2&&!S.home[i.id]).reduce((a,i)=>a+i.e,0);
   $('s-spesa').innerHTML=`<h2>Spesa</h2><p class="lead">La spesa 1 è quella vera, dallo scontrino del Mercatò: 120,45 € in tutto, di cui 64 € pagati con i buoni pasto e 18,64 € di sfizi. La spesa 2 è ancora una lista prevista: spunta quello che metti nel carrello e scrivi il prezzo reale.</p>
 <div class="tot" id="tots">${totHTML()}</div>
-<div class="row" style="margin-bottom:14px"><label class="note" for="budget">Budget fino al 15/12 (€)</label><input type="number" id="budget" step="1" min="0" value="${esc(S.budget)}" style="max-width:120px"></div>
+<div class="row" style="margin-bottom:14px"><label class="note" for="budget">Budget fino al 15/12, esclusi i buoni pasto (€)</label><input type="number" id="budget" step="1" min="0" value="${esc(S.budget)}" style="max-width:120px"><label class="note" for="buoni">Pagato con buoni pasto (€)</label><input type="number" id="buoni" step="0.01" min="0" value="${esc(S.buoni)}" style="max-width:120px"></div>
 <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr))"><div class="card"><h3>Spesa 1 · Mercatò Madonna dell’Olmo · domenica 29 novembre · ${eur(e1)}</h3>${blk(1)}</div><div class="card"><h3>Spesa 2 · sabato 6 dicembre (prevista) · ${eur(e2)}</h3>${blk(2)}<p class="note" style="margin-top:14px">Da avere in casa: olio extravergine (se manca, ~7 €), sale, alloro, rosmarino, aglio. “Prezzo Lidl rilevato” = prezzo a scaffale trovato online; “Stima” = prezzo tipico da discount, da verificare.</p></div></div>`;
 }
 function rMenu(){
@@ -678,7 +678,8 @@ document.addEventListener('change',e=>{const t=e.target;
     if(t.checked&&!k.startsWith('sh:'))toast('Missione completata','+'+xpFor(k)+' XP');
     if(cur==='oggi'){const y=window.scrollY;rOggi();window.scrollTo(0,y)}else if(R[cur]&&cur!=='spesa'){const y=window.scrollY;R[cur]();window.scrollTo(0,y)}hud()}
   else if(t.dataset.r){const v=t.value.trim().replace(',','.');if(v==='')delete S.real[t.dataset.r];else S.real[t.dataset.r]=v;save();$('tots').innerHTML=totHTML();hud()}
-  else if(t.id==='budget'){S.budget=+t.value||0;save();$('tots').innerHTML=totHTML();hud()}});
+  else if(t.id==='budget'){S.budget=+t.value||0;save();$('tots').innerHTML=totHTML();hud()}
+  else if(t.id==='buoni'){S.buoni=Math.max(0,+String(t.value).replace(',','.')||0);save();$('tots').innerHTML=totHTML();hud()}});
 document.addEventListener('click',e=>{const t=e.target.closest('button,.blip');if(!t)return;
   if(t.dataset.day){view=t.dataset.day;rOggi()}
   else if(t.dataset.rm){openRm(t.dataset.rm)}
@@ -714,7 +715,7 @@ function migraLuoghi(d){
   return [];
 }
 const CAT_IDS={casa:1,lavoro:1,spesa:1,sport:1,svago:1,servizi:1};
-const norm=d=>({checks:d.checks||{},real:d.real||{},home:d.home||{},spent:d.spent||{},weights:Array.isArray(d.weights)?d.weights.filter(w=>w&&typeof w.d==='string'&&typeof w.kg==='number'):[],budget:typeof d.budget==='number'?d.budget:100,moved:d.moved&&typeof d.moved==='object'?Object.fromEntries(Object.entries(d.moved).filter(([k,v])=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v))):{},luoghi:migraLuoghi(d),coord:d.coord&&typeof d.coord==='object'?Object.fromEntries(Object.entries(d.coord).filter(([k,v])=>v&&typeof v.lat==='number'&&typeof v.lon==='number').map(([k,v])=>[k,{lat:v.lat,lon:v.lon}])):{},custom:Array.isArray(d.custom)?d.custom.filter(c=>c&&typeof c.id==='string'&&typeof c.n==='string').map(c=>({id:c.id,n:c.n.slice(0,140),a:['oggi','casa','hobby','lavoro'].includes(c.a)?c.a:'oggi',d:typeof c.d==='string'?c.d:'',xp:[10,25,50].includes(c.xp)?c.xp:10,p:typeof c.p==='string'?c.p:''})):[]});
+const norm=d=>({checks:d.checks||{},real:d.real||{},home:d.home||{},spent:d.spent||{},weights:Array.isArray(d.weights)?d.weights.filter(w=>w&&typeof w.d==='string'&&typeof w.kg==='number'):[],budget:typeof d.budget==='number'?d.budget:100,buoni:typeof d.buoni==='number'?d.buoni:64,moved:d.moved&&typeof d.moved==='object'?Object.fromEntries(Object.entries(d.moved).filter(([k,v])=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v))):{},luoghi:migraLuoghi(d),coord:d.coord&&typeof d.coord==='object'?Object.fromEntries(Object.entries(d.coord).filter(([k,v])=>v&&typeof v.lat==='number'&&typeof v.lon==='number').map(([k,v])=>[k,{lat:v.lat,lon:v.lon}])):{},custom:Array.isArray(d.custom)?d.custom.filter(c=>c&&typeof c.id==='string'&&typeof c.n==='string').map(c=>({id:c.id,n:c.n.slice(0,140),a:['oggi','casa','hobby','lavoro'].includes(c.a)?c.a:'oggi',d:typeof c.d==='string'?c.d:'',xp:[10,25,50].includes(c.xp)?c.xp:10,p:typeof c.p==='string'?c.p:''})):[]});
 try{const l=JSON.parse(localStorage.getItem('m15')||'null');if(l)S=norm(l)}catch(e){}
 show(location.hash.slice(1)||'oggi');
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
