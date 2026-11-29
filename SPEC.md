@@ -22,6 +22,11 @@ a mondo aperto, ma grafica originale: niente loghi, font, immagini o nomi di Roc
 - Struttura: `checks`, `real`, `home`, `spent`, `weights`, `budget`, `custom`, `luoghi`, `coord`. Luoghi fissi in `data/luoghi.json`.
 - Nessun dato personale nel repository (il repository è pubblico).
 
+## Spesa e listino
+- Ogni prodotto della spesa ha quantità (`u`, `un`) e prezzo unitario (€/kg, €/L, €/pezzo).
+- Listino della spesa al Mercatò del 29/11 e consigli di risparmio nella scheda Spesa.
+- Il menù mostra i giorni da oggi in avanti.
+
 ## Budget
 - Budget fino al 15/12 **esclusi i buoni pasto**: l'app sottrae al budget solo la spesa pagata di tasca
   (spesa totale − buoni pasto, campo modificabile; 64 € sulla spesa del 29/11).

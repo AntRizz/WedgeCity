@@ -233,98 +233,118 @@ const GROUPS=[['oggi','Oggi',['oggi'],'<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5
 const lastIn={};
 const SRC={scn:['Scontrino','t-ril'],off:['Offerta 26/11–2/12','t-off'],ril:['Prezzo Lidl rilevato','t-ril'],sti:['Stima','t-sti']};
 const SHOP=[
-{id:'patate',n:'Patate Pizzoli',q:'1 confezione',e:2.99,s:'scn',t:1},
-{id:'scal',n:'Natura Chiama · “ch. scal.”',q:'1',e:1.29,s:'scn',t:1},
-{id:'arance',n:'Arance Natura Chiama',q:'1 confezione',e:1.99,s:'scn',t:1},
-{id:'lattuga',n:'Lattuga iceberg',q:'1',e:1.59,s:'scn',t:1},
-{id:'rucola',n:'Rucola Natura Chiama',q:'2 × 1,49',e:2.98,s:'scn',t:1},
-{id:'spinaci',n:'Spinaci Natura Chiama',q:'1',e:1.49,s:'scn',t:1},
-{id:'bietole',n:'Bietole Natura Chiama',q:'1',e:2.29,s:'scn',t:1},
-{id:'mele',n:'Mele Cosmic Crisp',q:'1',e:2.38,s:'scn',t:1},
-{id:'pane1',n:'Pane all’acqua',q:'1',e:2.15,s:'scn',t:1},
-{id:'piadine',n:'Piadine integrali Selex',q:'3 × 1,14',e:3.42,s:'scn',t:1},
-{id:'uova',n:'Uova Selex',q:'1 confezione',e:1.99,s:'scn',t:1},
-{id:'petto',n:'Petto di pollo',q:'1 vaschetta',e:14.46,s:'scn',t:1},
-{id:'hamb',n:'Hamburger bovino adulto piemontese',q:'1 confezione',e:8.31,s:'scn',t:1},
-{id:'pollo',n:'Pollo Natura Chiama (“pollo F”)',q:'1 vaschetta',e:4.43,s:'scn',t:1},
-{id:'fondini',n:'Fondini di prosciutto (scontati)',q:'2 confezioni',e:6.71,s:'scn',t:1},
-{id:'prosc',n:'Prosciutto cotto Selex',q:'2 × 1,99',e:3.98,s:'scn',t:1},
-{id:'mozz',n:'Galbani Santa Lucia',q:'6 × 1,65, con sconto fedeltà',e:7.74,s:'scn',t:1},
-{id:'sgombro',n:'Filetti di sgombro Angelo Parodi',q:'2 × 3,99',e:7.98,s:'scn',t:1},
-{id:'fagioli',n:'Fagioli Selex',q:'1',e:1.99,s:'scn',t:1},
-{id:'ceci',n:'Ceci Selex',q:'1',e:1.99,s:'scn',t:1},
-{id:'piselli',n:'Piselli Selex',q:'1',e:1.09,s:'scn',t:1},
-{id:'cuori',n:'Cuori di filetto Selex',q:'1',e:4.54,s:'scn',t:1},
-{id:'ventura',n:'Ventura mix croccante',q:'1',e:7.42,s:'scn',t:1},
-{id:'fajitas',n:'Fajitas Old El Paso',q:'1 kit',e:5.12,s:'scn',t:1},
-{id:'salsa',n:'Salsa Selex (“salsa BA”)',q:'1',e:1.49,s:'scn',t:1},
-{id:'birra',n:'Birra Mastri Birrai (scontata)',q:'1',e:3.98,s:'scn',t:1},
-{id:'frollini',n:'Frollini Galbusera',q:'1',e:3.39,s:'scn',t:1},
-{id:'mulino',n:'Mulino Bianco',q:'1',e:1.99,s:'scn',t:1},
-{id:'milka',n:'Milka tavoletta',q:'1',e:2.29,s:'scn',t:1},
-{id:'ferrero',n:'Ferrero Rocher',q:'1',e:6.99,s:'scn',t:1},
-{id:'pane2',n:'Pane',q:'~600 g',e:1.50,s:'sti',t:2},
-{id:'frutta2',n:'Frutta di stagione',q:'~3 kg (arance, mele, clementine)',e:4.00,s:'sti',t:2},
-{id:'verd2',n:'Verdura fresca',q:'spinaci o broccoli + 1 cavolo',e:2.50,s:'sti',t:2}];
+{id:'patate',n:'Patate Pizzoli',q:'1,5 kg',e:2.99,u:1.5,un:'kg',s:'scn',t:1},
+{id:'scal',n:'Scalogno',q:'250 g',e:1.29,u:0.25,un:'kg',s:'scn',t:1},
+{id:'arance',n:'Arance',q:'1,5 kg',e:1.99,u:1.5,un:'kg',s:'scn',t:1},
+{id:'lattuga',n:'Lattuga iceberg',q:'640 g',e:1.59,u:0.64,un:'kg',s:'scn',t:1},
+{id:'rucola',n:'Rucola',q:'2 × 150 g',e:2.98,u:0.3,un:'kg',s:'scn',t:1},
+{id:'spinaci',n:'Spinaci',q:'500 g',e:1.49,u:0.5,un:'kg',s:'scn',t:1},
+{id:'bietole',n:'Erbette (bietole)',q:'500 g',e:2.29,u:0.5,un:'kg',s:'scn',t:1},
+{id:'mele',n:'Mele Cosmic Crisp',q:'4 mele, 900 g',e:2.38,u:0.9,un:'kg',s:'scn',t:1},
+{id:'pane1',n:'Pane all’acqua',q:'500 g',e:2.15,u:0.5,un:'kg',s:'scn',t:1},
+{id:'piadine',n:'Piadine integrali Selex',q:'3 × 225 g',e:3.42,u:0.675,un:'kg',s:'scn',t:1},
+{id:'mulino',n:'Puccia Mulino Bianco',q:'200 g',e:1.99,u:0.2,un:'kg',s:'scn',t:1},
+{id:'uova',n:'Uova Selex',q:'6',e:1.99,u:6,un:'pz',s:'scn',t:1},
+{id:'mozz',n:'Fiocchi di latte Santa Lucia',q:'6 × 180 g, con sconto fedeltà',e:7.74,u:1.08,un:'kg',s:'scn',t:1},
+{id:'petto',n:'Petto di pollo',q:'1206 g',e:14.46,u:1.206,un:'kg',s:'scn',t:1},
+{id:'pollo',n:'Fusi di pollo',q:'905 g',e:4.43,u:0.905,un:'kg',s:'scn',t:1},
+{id:'hamb',n:'Hamburger bovino piemontese',q:'4, 416 g',e:8.31,u:0.416,un:'kg',s:'scn',t:1},
+{id:'cuori',n:'Cuori di filetto di merluzzo',q:'400 g',e:4.54,u:0.4,un:'kg',s:'scn',t:1},
+{id:'fondini',n:'Fondi di salumi (scontati)',q:'206 g + 168 g',e:6.71,u:0.374,un:'kg',s:'scn',t:1},
+{id:'prosc',n:'Prosciutto cotto Selex',q:'2 × 120 g',e:3.98,u:0.24,un:'kg',s:'scn',t:1},
+{id:'sgombro',n:'Filetti di sgombro Angelo Parodi',q:'4 × 125 g',e:7.98,u:0.5,un:'kg',s:'scn',t:1},
+{id:'ceci',n:'Ceci cotti Selex',q:'3 × 400 g',e:1.99,u:1.2,un:'kg',s:'scn',t:1},
+{id:'fagioli',n:'Fagioli cotti Selex',q:'3 × 400 g',e:1.99,u:1.2,un:'kg',s:'scn',t:1},
+{id:'piselli',n:'Piselli finissimi Selex',q:'2 × 270 g sgocciolati',e:1.09,u:0.54,un:'kg',s:'scn',t:1},
+{id:'fajitas',n:'Kit fajitas Old El Paso',q:'500 g, 8 tortillas',e:5.12,u:0.5,un:'kg',s:'scn',t:1},
+{id:'salsa',n:'Salsa barbecue Selex',q:'270 g',e:1.49,u:0.27,un:'kg',s:'scn',t:1},
+{id:'ventura',n:'Mix frutta secca Ventura',q:'498 g',e:7.42,u:0.498,un:'kg',s:'scn',t:1},
+{id:'birra',n:'Birra Mastri Birrai (scontata)',q:'75 cl',e:3.98,u:0.75,un:'L',s:'scn',t:1},
+{id:'frollini',n:'Frollini Galbusera',q:'8 × 55 g',e:3.39,u:0.44,un:'kg',s:'scn',t:1},
+{id:'milka',n:'Milka tavoletta',q:'1',e:2.29,u:1,un:'pz',s:'scn',t:1},
+{id:'ferrero',n:'Ferrero Rocher',q:'16 pezzi',e:6.99,u:16,un:'pz',s:'scn',t:1},
+{id:'latte2',n:'Latte parzialmente scremato',q:'3 L',e:3.00,u:3,un:'L',s:'sti',t:2},
+{id:'avena2',n:'Fiocchi d’avena',q:'500 g',e:0.99,u:0.5,un:'kg',s:'sti',t:2},
+{id:'frutta2',n:'Frutta di stagione',q:'~3 kg',e:4.50,u:3,un:'kg',s:'sti',t:2},
+{id:'verd2',n:'Spinaci, carote, cavolo o broccoli, insalata',q:'~2,5 kg in tutto',e:5.50,u:2.5,un:'kg',s:'sti',t:2},
+{id:'pane2',n:'Pane',q:'500 g',e:1.50,u:0.5,un:'kg',s:'sti',t:2}];
+const RISP=[
+'Hamburger: 20 €/kg, la carne più cara della spesa. Con i fusi di pollo (4,90 €/kg) o i legumi cotti hai le stesse proteine a un quarto del prezzo.',
+'Petto di pollo: 12 €/kg. I fusi o le sovracosce costano meno della metà e si cucinano in forno senza pensarci.',
+'Sgombro Angelo Parodi: 16 €/kg. Lo sgombro a marchio del supermercato o del discount di solito costa molto meno.',
+'Patate di marca: 2 €/kg. Quelle sfuse o in rete da 2–3 kg di solito costano circa la metà.',
+'Scalogno: 5,16 €/kg. Le cipolle fanno lo stesso lavoro a circa 1–1,50 €/kg.',
+'Rucola in busta: quasi 10 €/kg. Lattuga (2,48 €/kg) o cavolo cappuccio sono molto più economici.',
+'Mele Cosmic Crisp: 2,64 €/kg. Golden o mele in sacchetto costano meno.',
+'Legumi cotti: ottimi, 1,66 €/kg di peso netto. Restano tra le proteine più economiche anche già cotti.'];
+const unitP=i=>i.u?(i.e/i.u):null;
+const unitTxt=i=>{const p=unitP(i);if(p==null)return'';return eur(p).replace('€ ','')+' €/'+(i.un==='pz'?'pezzo':i.un)};
 const USUAL=50/7*19;
 const DN=['Dom','Lun','Mar','Mer','Gio','Ven','Sab'];
 const MESI=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
 const P={
+'2026-11-29':'Stasera (40 min): porziona e congela petto e hamburger, pasta con ceci e spinaci per lunedì e martedì (scheda Meal prep).',
 '2026-11-27':'Dopo la spesa (15 min): 1 vaschetta di pollo subito in freezer, metà pane a fette in freezer.',
 '2026-11-28':'Meal prep 1 (1 h 15): lenticchie 320 g, forno con 6 fusi, patate e carote, verza stufata.',
-'2026-11-30':'Sera (2 min): 160 g di ceci a bagno.',
-'2026-12-01':'Sera (10 min + fornello): cuoci i ceci 1 h 30. Pollo dal freezer al frigo.',
-'2026-12-03':'Meal prep 2 (1 h): forno con gli altri 6 fusi, patate e carote.',
-'2026-12-04':'Sera (40 min): lenticchie 320 g per sab–mar.',
-'2026-12-06':'Spesa 2 al Lidl: pane, frutta, verdura (lista nella scheda Spesa).',
-'2026-12-07':'Sera (2 min): 160 g di ceci a bagno.',
-'2026-12-08':'Sera: cuoci i ceci 1 h 30.',
-'2026-12-11':'Sera (40 min): lenticchie 320 g per sab–mar.'};
+'2026-11-30':'Sera (10 min + forno): fusi e 500 g di patate in forno 50 minuti, per martedì e mercoledì.',
+'2026-12-02':'Sera (20 min): fajitas con 300 g di petto, metà per il pranzo di giovedì.',
+'2026-12-03':'Sera (1 min): un hamburger dal freezer al frigo per venerdì.',
+'2026-12-05':'Sera (1 min): una porzione di petto dal freezer al frigo per domenica.',
+'2026-12-06':'Spesa 2 (latte, avena, frutta, verdura, pane). Poi pasta e fagioli per due pasti.',
+'2026-12-07':'Sera (1 min): due porzioni di petto dal freezer al frigo per martedì e mercoledì.',
+'2026-12-10':'Sera (1 min): merluzzo pronto; un hamburger dal freezer al frigo per sabato.',
+'2026-12-12':'Sera (1 min): una porzione di petto e un hamburger dal freezer al frigo.',
+'2026-12-14':'Sera (1 min): l’ultima porzione di petto dal freezer al frigo.'};
 const PRANZO={
 '2026-11-27':'Con quello che hai in casa (la spesa è oggi)',
 '2026-11-28':'Zuppa di lenticchie e patate + pane',
 '2026-11-29':'Pasta integrale con ragù di lenticchie e passata',
-'2026-11-30':'Pasta e lenticchie','2026-12-01':'Pasta e lenticchie',
-'2026-12-02':'Pasta e ceci','2026-12-03':'Riso con ceci e spinaci',
-'2026-12-04':'Riso con verdure saltate e 1 uovo',
-'2026-12-05':'Zuppa di lenticchie e patate + pane',
-'2026-12-06':'Pasta integrale con ragù di lenticchie e passata',
-'2026-12-07':'Pasta e lenticchie','2026-12-08':'Pasta e lenticchie',
-'2026-12-09':'Pasta e ceci','2026-12-10':'Riso con ceci e spinaci',
-'2026-12-11':'Riso con verdure saltate e 1 uovo',
-'2026-12-12':'Zuppa di lenticchie e patate + pane',
-'2026-12-13':'Pasta integrale con ragù di lenticchie e passata',
-'2026-12-14':'Pasta e lenticchie','2026-12-15':'Pasta e lenticchie'};
+'2026-11-30':'Pasta corta con ceci, scalogno e spinaci (preparata domenica)',
+'2026-12-01':'Pasta corta con ceci e spinaci (seconda porzione)',
+'2026-12-02':'Fusi di pollo avanzati con patate e rucola',
+'2026-12-03':'Fajitas avanzate: 3 tortillas con petto di pollo e iceberg',
+'2026-12-04':'Pasta lunga con sgombro, scalogno e rucola',
+'2026-12-05':'Riso con piselli e fondi di salumi',
+'2026-12-06':'Petto di pollo (150 g) al forno con patate e insalata',
+'2026-12-07':'Pasta e fagioli (porzione di domenica)',
+'2026-12-08':'Pasta lunga con sgombro e scalogno',
+'2026-12-09':'Riso con petto di pollo (150 g) e piselli',
+'2026-12-10':'Insalata di ceci, patate lesse, sgombro e rucola + pane',
+'2026-12-11':'Pasta corta con fondi di salumi e verdure',
+'2026-12-12':'Pasta e fagioli',
+'2026-12-13':'Petto di pollo (150 g) al forno con patate',
+'2026-12-14':'Pasta lunga con sgombro e verdure',
+'2026-12-15':'Riso con petto di pollo (150 g) e verdure'};
 const C={
 '2026-11-27':'Frittata di 2 uova con spinaci + pane',
 '2026-11-28':'2 fusi al forno con patate e carote',
 '2026-11-29':'2 fusi al forno con patate',
-'2026-11-30':'2 fusi + verza stufata + pane',
-'2026-12-01':'Sgombro con patate lesse e insalata di cavolo',
-'2026-12-02':'2 uova strapazzate con spinaci + pane',
-'2026-12-03':'2 fusi al forno con patate e carote',
-'2026-12-04':'2 fusi + verza stufata + pane',
-'2026-12-05':'2 fusi al forno con patate',
-'2026-12-06':'Sgombro + insalata di cavolo e carote + pane',
-'2026-12-07':'Frittata di 3 uova e cipolle + carote',
-'2026-12-08':'Sgombro con patate lesse',
-'2026-12-09':'Uova in purgatorio (2 uova nella passata) + pane',
-'2026-12-10':'Sgombro + verdure saltate + pane',
-'2026-12-11':'Frittata di 2 uova con verdure + pane',
-'2026-12-12':'2 uova sode, patate e spinaci',
-'2026-12-13':'Sgombro con patate al forno',
-'2026-12-14':'Frittata di 2 uova + verza',
-'2026-12-15':'2 uova strapazzate con verdure + pane'};
+'2026-11-30':'Hamburger con insalata iceberg e pane',
+'2026-12-01':'Fusi di pollo al forno con patate',
+'2026-12-02':'Fajitas: petto di pollo (150 g) a strisce, scalogno, spezie del kit, iceberg',
+'2026-12-03':'Frittata di 2 uova con erbette + pane',
+'2026-12-04':'Hamburger con erbette e patate lesse',
+'2026-12-05':'Piadina con fiocchi di latte, prosciutto cotto e rucola',
+'2026-12-06':'Pasta e fagioli (fanne due porzioni)',
+'2026-12-07':'Merluzzo (200 g) con patate lesse e spinaci',
+'2026-12-08':'Ultime fajitas con petto di pollo (150 g) e insalata',
+'2026-12-09':'Piadina con fiocchi di latte, fondi di salumi e verdura',
+'2026-12-10':'Frittata di 2 uova con spinaci + pane',
+'2026-12-11':'Merluzzo (200 g) con verdure e pane',
+'2026-12-12':'Hamburger con patate e insalata',
+'2026-12-13':'Piadina con prosciutto cotto, fiocchi di latte e rucola',
+'2026-12-14':'Hamburger con verdure e pane',
+'2026-12-15':'Frittata di 2 uova con verdure + pane'};
 const DAYS=[];{let d=new Date(2026,10,27);while(d<=new Date(2026,11,15)){const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');DAYS.push({k,w:d.getDay(),g:d.getDate(),m:d.getMonth()});d=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)}}
 const ROUT=[
 {id:'sveglia',t:'6:15',n:'Sveglia al primo suono: in piedi, luce accesa, un bicchiere d’acqua',xp:20},
-{id:'cola',t:'6:25',n:'Colazione: l’avena preparata ieri sera nel latte + 1 frutto',xp:10},
+{id:'cola',t:'6:25',n:'Colazione del menù + 1 frutto',xp:10},
 {id:'box',t:'7:00',n:'Prendi pranzo e frutto dal frigo ed esci (al lavoro alle 7:30)',xp:15},
 {id:'passi',t:'Pausa',n:'Camminata di 20–30 minuti alla luce del giorno (obiettivo 8000 passi)',xp:15},
 {id:'casa10',t:'19:15',n:'25 minuti di casa: piatti, piano cucina, raccolta oggetti + zona del giorno',xp:15},
 {id:'cena',t:'19:40',n:'Cena del menù, con verdura',xp:10},
 {id:'ing',t:'21:10',n:'Lezione di inglese',xp:15},
-{id:'domani',t:'21:45',n:'Prepara domani: vestiti pronti, 50 g di avena nel latte in frigo, pranzo nel contenitore, telefono in carica lontano dal letto',xp:20},
+{id:'domani',t:'21:45',n:'Prepara domani: vestiti pronti, pranzo nel contenitore, porzione dal freezer al frigo se serve, telefono in carica lontano dal letto',xp:20},
 {id:'spento',t:'22:15',n:'Schermi spenti, luce bassa, a letto entro le 22:30',xp:15}];
 const TRAIN={1:'Appena rientri (18:00): 25 min a corpo libero, squat, piegamenti, affondi, plank (3 giri)',3:'Appena rientri (18:00): 25 min a corpo libero, squat, piegamenti, affondi, plank (3 giri)',5:'Appena rientri (18:00): 25 min a corpo libero, squat, piegamenti, affondi, plank (3 giri)'};
 const ZONE={1:'Bagno: sanitari, lavandino, specchio (20 min)',2:'Aspirapolvere in tutta casa (20 min)',3:'Cucina a fondo: piano cottura, frigo prima della spesa (25 min)',4:'Pavimenti lavati (25 min)',5:'Polvere su mobili e mensole (15 min)',6:'Lavatrici del weekend: scuri, chiari, asciugamani',0:'Cambio lenzuola + lavatrice a 60° + meal prep'};
@@ -354,25 +374,26 @@ const HOUSE=[
 ['lav5','Regola d’oro: stendi entro 30 minuti dalla fine del lavaggio',10],
 ['lav6','Raccogli il giorno dopo e piega subito mentre ascolti l’inglese',10]]}];
 const PREPS=[
-['mp1','Sabato 28 novembre · Meal prep 1 · 1 h 15',[
-'Lenticchie: 320 g in pentola senza ammollo con 1 cipolla, 1 carota, alloro e acqua fredda abbondante. 35–40 minuti a fuoco basso, sale alla fine.',
-'Intanto forno a 200°: 6 fusi, 800 g di patate a spicchi, 3 carote a bastoncini, olio, sale, rosmarino. 50 minuti, girando a metà.',
-'Verza a striscioline in padella con cipolla, un filo d’olio e mezzo bicchiere d’acqua, coperta 20 minuti.',
-'Porziona: 4 contenitori di lenticchie (80 g da crude l’una), 3 cene di pollo. Tutto in frigo, si conserva 3–4 giorni.']],
-['mp2','Lunedì 30 e martedì 1 · Ceci · 10 minuti attivi',[
-'Lunedì sera: 160 g di ceci in una ciotola con tanta acqua fredda.',
-'Martedì sera: scola, cuoci 1 h 30 in acqua nuova con alloro mentre fai altro. Sale alla fine.',
-'Martedì sera: sposta la seconda vaschetta di pollo dal freezer al frigo.']],
-['mp3','Giovedì 3 dicembre · Meal prep 2 · 1 h',[
-'Forno come il primo: 6 fusi, patate, carote. Mentre cuoce, lava e taglia la verdura per 3 giorni.',
-'3 cene di pollo in contenitori.']],
-['mp4','Venerdì 4 e venerdì 11 · Lenticchie · 40 minuti',[
-'Come sabato 28: 320 g di lenticchie per i 4 pranzi da sabato a martedì.']],
-['mp5','Lunedì 7 e martedì 8 · Ceci',[
-'Lunedì sera ammollo, martedì sera cottura, come la prima volta.']]];
+['mp1','Domenica 29 novembre, stasera · 40 minuti',[
+'Petto di pollo (1206 g): tieni in frigo 300 g per le fajitas di mercoledì. Il resto dividilo in 6 porzioni da 150 g, in sacchetti, e mettilo in freezer.',
+'Hamburger: tienine 1 in frigo per lunedì, gli altri 3 in freezer, separati.',
+'Merluzzo: in freezer.',
+'Pasta corta (200 g) con 1 lattina di ceci sciacquati, 1 scalogno e 250 g di spinaci: due porzioni nei contenitori per lunedì e martedì.']],
+['mp2','Lunedì 30 · forno · 10 minuti attivi',[
+'Fusi (905 g) e 500 g di patate a spicchi in teglia, olio, sale e rosmarino: 200 °C per 50 minuti.',
+'Metà per la cena di martedì, metà per il pranzo di mercoledì con la rucola.']],
+['mp3','Mercoledì 2 · fajitas · 20 minuti',[
+'300 g di petto a strisce in padella con scalogno e le spezie del kit, 8–10 minuti.',
+'Tortillas scaldate in padella, iceberg e salsa del kit. Metà la mangi, metà va nel contenitore per giovedì.']],
+['mp4','Domenica 6 · pasta e fagioli · 25 minuti',[
+'Scalogno nell’olio, 1 lattina di fagioli sciacquati, acqua, poi 160 g di pasta corta. Due porzioni: domenica sera e lunedì a pranzo.',
+'Sistema la spesa 2 e lava la verdura per 3–4 giorni.']],
+['mp5','Dal freezer al frigo · 1 minuto',[
+'La sera prima sposta in frigo la porzione del giorno dopo: si scongela in sicurezza.',
+'Il merluzzo puoi cuocerlo anche da surgelato: 12–15 minuti in padella con coperchio.']]];
 
-const REP={patate:'Ortofrutta',scal:'Ortofrutta',arance:'Ortofrutta',lattuga:'Ortofrutta',rucola:'Ortofrutta',spinaci:'Ortofrutta',bietole:'Ortofrutta',mele:'Ortofrutta',frutta2:'Ortofrutta',verd2:'Ortofrutta',pane1:'Pane',pane2:'Pane',piadine:'Pane',uova:'Uova e latticini',mozz:'Uova e latticini',petto:'Carne e pesce',hamb:'Carne e pesce',pollo:'Carne e pesce',cuori:'Carne e pesce',fondini:'Salumi',prosc:'Salumi',sgombro:'Scatolame',fagioli:'Scatolame',ceci:'Scatolame',piselli:'Scatolame',salsa:'Scatolame',ventura:'Dispensa',fajitas:'Dispensa',birra:'Regali per quando vai ospite',frollini:'Regali per quando vai ospite',mulino:'Regali per quando vai ospite',milka:'Regali per quando vai ospite',ferrero:'Regali per quando vai ospite'};
-const ORD=['Ortofrutta','Pane','Uova e latticini','Carne e pesce','Salumi','Scatolame','Dispensa','Regali per quando vai ospite'];
+const REP={patate:'Ortofrutta',scal:'Ortofrutta',arance:'Ortofrutta',lattuga:'Ortofrutta',rucola:'Ortofrutta',spinaci:'Ortofrutta',bietole:'Ortofrutta',mele:'Ortofrutta',frutta2:'Ortofrutta',verd2:'Ortofrutta',pane1:'Pane',pane2:'Pane',piadine:'Pane',mulino:'Pane',uova:'Uova e latticini',mozz:'Uova e latticini',latte2:'Colazione',avena2:'Colazione',petto:'Carne e pesce',hamb:'Carne e pesce',pollo:'Carne e pesce',cuori:'Carne e pesce',fondini:'Salumi',prosc:'Salumi',sgombro:'Scatolame',fagioli:'Scatolame',ceci:'Scatolame',piselli:'Scatolame',salsa:'Scatolame',ventura:'Dispensa',fajitas:'Dispensa',birra:'Regali per quando vai ospite',frollini:'Regali per quando vai ospite',milka:'Regali per quando vai ospite',ferrero:'Regali per quando vai ospite'};
+const ORD=['Ortofrutta','Pane','Colazione','Uova e latticini','Carne e pesce','Salumi','Scatolame','Dispensa','Regali per quando vai ospite'];
 const RANKS=['Pivello','Galoppino','Uomo di fiducia','Luogotenente','Boss del quartiere','Leggenda di Cuneo'];
 const PREMI=[
 {id:'p1',n:'Una serata di serie o film senza sensi di colpa',c:30},
@@ -598,15 +619,16 @@ function totHTML(){
   return `<div class="card"><div class="note">Stimato</div><div class="big">${eur(t.est)}</div></div><div class="card"><div class="note">Reale finora</div><div class="big">${eur(t.real)}</div></div><div class="card"><div class="note">Reale − stima</div><div class="big ${n?(dd<=0?'pos':'neg'):''}">${n?(dd>0?'+':'')+eur(dd):'—'}</div></div><div class="card"><div class="note">Pagato di tasca (senza buoni pasto)</div><div class="big">${eur(cash)}</div></div><div class="card"><div class="note">Ti restano dal budget</div><div class="big ${left>=0?'pos':'neg'}">${eur(left)}</div></div>`;
 }
 function rSpesa(){
-  const blk=tr=>ORD.map(r=>{const its=SHOP.filter(i=>i.t===tr&&REP[i.id]===r);if(!its.length)return'';return `<div class="rep">${r}</div>`+its.map(i=>{const v=S.real[i.id]??'',got=S.checks['sh:'+i.id],hm=S.home[i.id];return `<div class="it${got?' got':''}${hm?' home':''}"><input type="checkbox" data-k="sh:${i.id}" ${got?'checked':''} aria-label="Nel carrello: ${esc(i.n)}"><div class="nm"><b>${esc(i.n)}</b><small>${esc(i.q)}<span class="estm"> · stima ${eur(i.e)}</span> · <span class="tag ${SRC[i.s][1]}">${SRC[i.s][0]}</span>${i.x?' · '+esc(i.x):''}</small><button class="home-b" data-home="${i.id}">${hm?'Lo devo comprare':'Ce l’ho già in casa'}</button></div><div class="est">${eur(i.e)}</div><input type="number" inputmode="decimal" step="0.01" min="0" data-r="${i.id}" value="${esc(v)}" placeholder="reale" aria-label="Costo reale ${esc(i.n)}" ${hm?'disabled':''}></div>`}).join('')}).join('');
+  const blk=tr=>ORD.map(r=>{const its=SHOP.filter(i=>i.t===tr&&REP[i.id]===r);if(!its.length)return'';return `<div class="rep">${r}</div>`+its.map(i=>{const v=S.real[i.id]??'',got=S.checks['sh:'+i.id],hm=S.home[i.id];return `<div class="it${got?' got':''}${hm?' home':''}"><input type="checkbox" data-k="sh:${i.id}" ${got?'checked':''} aria-label="Nel carrello: ${esc(i.n)}"><div class="nm"><b>${esc(i.n)}</b><small>${esc(i.q)}${i.u?' · <b>'+unitTxt(i)+'</b>':''}<span class="estm"> · stima ${eur(i.e)}</span> · <span class="tag ${SRC[i.s][1]}">${SRC[i.s][0]}</span>${i.x?' · '+esc(i.x):''}</small><button class="home-b" data-home="${i.id}">${hm?'Lo devo comprare':'Ce l’ho già in casa'}</button></div><div class="est">${eur(i.e)}</div><input type="number" inputmode="decimal" step="0.01" min="0" data-r="${i.id}" value="${esc(v)}" placeholder="reale" aria-label="Costo reale ${esc(i.n)}" ${hm?'disabled':''}></div>`}).join('')}).join('');
   const e1=SHOP.filter(i=>i.t===1&&!S.home[i.id]).reduce((a,i)=>a+i.e,0),e2=SHOP.filter(i=>i.t===2&&!S.home[i.id]).reduce((a,i)=>a+i.e,0);
-  $('s-spesa').innerHTML=`<h2>Spesa</h2><p class="lead">La spesa 1 è quella vera, dallo scontrino del Mercatò: 120,45 € in tutto, di cui 64 € pagati con i buoni pasto. Birra, frollini, Mulino Bianco, Milka e Ferrero (18,64 €) sono regali per quando vai ospite: contano nella spesa ma non nel menù. I legumi già cotti sostituiscono quelli secchi: niente ammollo e niente gas. La spesa 2 è ancora una lista prevista: spunta quello che metti nel carrello e scrivi il prezzo reale.</p>
+  $('s-spesa').innerHTML=`<h2>Spesa</h2><p class="lead">La spesa 1 è quella vera, dallo scontrino del Mercatò: 120,45 € in tutto, di cui 64 € pagati con i buoni pasto. Birra, frollini, Milka e Ferrero (16,65 €) sono regali per quando vai ospite: contano nella spesa ma non nel menù. I legumi già cotti sostituiscono quelli secchi: niente ammollo e niente gas. La spesa 2 è ancora una lista prevista: spunta quello che metti nel carrello e scrivi il prezzo reale.</p>
 <div class="tot" id="tots">${totHTML()}</div>
 <div class="row" style="margin-bottom:14px"><label class="note" for="budget">Budget fino al 15/12, esclusi i buoni pasto (€)</label><input type="number" id="budget" step="1" min="0" value="${esc(S.budget)}" style="max-width:120px"><label class="note" for="buoni">Pagato con buoni pasto (€)</label><input type="number" id="buoni" step="0.01" min="0" value="${esc(S.buoni)}" style="max-width:120px"></div>
-<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr))"><div class="card"><h3>Spesa 1 · Mercatò Madonna dell’Olmo · domenica 29 novembre · ${eur(e1)}</h3>${blk(1)}</div><div class="card"><h3>Spesa 2 · sabato 6 dicembre (prevista) · ${eur(e2)}</h3>${blk(2)}<p class="note" style="margin-top:14px">Da avere in casa: olio extravergine (se manca, ~7 €), sale, alloro, rosmarino, aglio. “Prezzo Lidl rilevato” = prezzo a scaffale trovato online; “Stima” = prezzo tipico da discount, da verificare.</p></div></div>`;
+<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr))"><div class="card"><h3>Spesa 1 · Mercatò Madonna dell’Olmo · domenica 29 novembre · ${eur(e1)}</h3>${blk(1)}</div><div class="card"><h3>Spesa 2 · sabato 6 dicembre (prevista) · ${eur(e2)}</h3>${blk(2)}<p class="note" style="margin-top:14px">Da avere in casa: olio extravergine (se manca, ~7 €), sale, alloro, rosmarino, aglio. “Prezzo Lidl rilevato” = prezzo a scaffale trovato online; “Stima” = prezzo tipico da discount, da verificare.</p></div></div><div class="card" style="margin-top:14px"><h3>Listino: quanto hai pagato al Mercatò (29/11)</h3><p class="note" style="margin-top:0">Prezzo al chilo, al litro o al pezzo, sconti già tolti. Serve per confrontare la prossima spesa.</p><div class="scroll"><table class="stack"><thead><tr><th>Prodotto</th><th>Quantità</th><th class="n">Pagato</th><th class="n">Prezzo</th></tr></thead><tbody>${SHOP.filter(i=>i.t===1).sort((a,b)=>ORD.indexOf(REP[a.id])-ORD.indexOf(REP[b.id])).map(i=>`<tr><td>${esc(i.n)}${REP[i.id].startsWith('Regali')?' <span class="note">(regalo)</span>':''}</td><td>${esc(i.q)}</td><td class="n">${eur(i.e)}</td><td class="n"><b>${eur(unitP(i)).replace('€ ','')}</b><br><span class="note" style="font-size:12px">€/${i.un==='pz'?'pezzo':i.un}</span></td></tr>`).join('')}</tbody></table></div>
+<h3 style="margin-top:16px">Dove si può risparmiare la prossima volta</h3><ul style="margin:0;padding-left:20px">${RISP.map(r=>`<li style="margin:6px 0">${esc(r)}</li>`).join('')}</ul><p class="note">I prezzi “di solito al discount” sono indicativi, non verificati in negozio: per un confronto vero dimmi cosa ti serve e controllo i volantini di quella settimana.</p></div>`;
 }
 function rMenu(){
-  $('s-menu').innerHTML=`<h2>Menù fino al 15 dicembre</h2><p class="lead">Colazione ogni giorno: 50 g di avena, 300 ml di latte, 1 frutto. Spuntino: 1 frutto. A pranzo 100 g di pasta o riso e 80 g di legumi da crudi. Olio: un cucchiaio a pasto. Se hai fame aumenta pasta e legumi, non saltare i pasti.</p><div class="card">${DAYS.map(d=>`<div class="day${d.k===today?' today':''}"><div class="dt">${d.g} ${MESI[d.m]}<small>${DN[d.w]}${d.k===today?' · oggi':''}</small></div><div><p class="meal"><span>Pranzo</span>${esc(PRANZO[d.k])}</p><p class="meal"><span>Cena</span>${esc(C[d.k])}</p>${P[d.k]?`<span class="prep">${esc(P[d.k])}</span>`:''}</div></div>`).join('')}</div>`;
+  $('s-menu').innerHTML=`<h2>Menù fino al 15 dicembre</h2><p class="lead">Colazione fino al 5 dicembre: 2 fette di pane tostato (o una piadina) con 1 frutto e 25 g di frutta secca; dal 6, dopo la spesa 2, 50 g di avena con 300 ml di latte e 1 frutto. Spuntino: 1 frutto, oppure un vasetto di fiocchi di latte (ne avanzano 3). Porzioni: 80–100 g di pasta o riso, mezza lattina di legumi, 150 g di carne o pesce. Olio: un cucchiaio a pasto. I regali non sono nel menù.</p><div class="card">${DAYS.filter(d=>d.k>=today).map(d=>`<div class="day${d.k===today?' today':''}"><div class="dt">${d.g} ${MESI[d.m]}<small>${DN[d.w]}${d.k===today?' · oggi':''}</small></div><div><p class="meal"><span>Pranzo</span>${esc(PRANZO[d.k])}</p><p class="meal"><span>Cena</span>${esc(C[d.k])}</p>${P[d.k]?`<span class="prep">${esc(P[d.k])}</span>`:''}</div></div>`).join('')}</div>`;
 }
 function rPrep(){
   $('s-prep').innerHTML=`<h2>Meal prep</h2><p class="lead">Con poche sessioni cucini per tutta la settimana e la sera scaldi e basta. Ogni sessione vale 60 XP.</p><div class="grid">${PREPS.map(p=>`<div class="card main">${chk('prep:'+p[0],60,p[1],'')}<ol style="margin:8px 0 0;padding-left:20px">${p[2].map(s=>`<li style="margin:6px 0">${esc(s)}</li>`).join('')}</ol></div>`).join('')}
